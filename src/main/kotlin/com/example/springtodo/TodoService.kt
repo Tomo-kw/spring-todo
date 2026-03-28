@@ -3,9 +3,11 @@ package com.example.springtodo
 import org.springframework.stereotype.Service
 
 @Service
-class TodoService {
+class TodoService(
+    private val todoRepository: TodoRepository
+) {
 
     fun getTodos(): List<String> {
-        return listOf("Springを触る", "AOPを学ぶ")
+        return todoRepository.findAll()
     }
 }
