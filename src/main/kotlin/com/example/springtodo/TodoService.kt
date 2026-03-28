@@ -10,6 +10,7 @@ class TodoService(
 
     private val logger = LoggerFactory.getLogger(TodoService::class.java)
     fun getTodos(): List<String> {
+        logger.debug("debug: entering getTodos")
         logger.info("getTodos called")
         return todoRepository.findAll()
     }
